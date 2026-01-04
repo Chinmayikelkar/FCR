@@ -1,0 +1,50 @@
+<header>
+  <div style="text-align: left">
+    <img
+      src="/images/logo1.png"
+      id="logo-img"
+      height="70px"
+      width="120px"
+      style="position: absolute; margin-left: 55px; margin-top: 5px"
+      alt="FC_FYR Logo"
+    />
+  </div>
+  <div class="container">
+    <div class="logo">FC_FYR (Find Your Residence)</div>
+    <nav>
+      <ul>
+        <li>
+          <a href="/" class="<%= activePage === 'home' ? 'active' : '' %>"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a
+            href="/search"
+            class="<%= activePage === 'search' ? 'active' : '' %>"
+            >Search</a
+          >
+        </li>
+        <li>
+          <a href="/about" class="<%= activePage === 'about' ? 'active' : '' %>"
+            >About Us</a
+          >
+        </li>
+        <li>
+          <a
+            href="/contact"
+            class="<%= activePage === 'contact' ? 'active' : '' %>"
+            >Contact</a
+          >
+        </li>
+      </ul>
+    </nav>
+    <button
+      id="mode-toggle"
+      class="primary-button"
+      style="margin-left: -150px; font-size: 13px"
+    >
+      🌙 Dark Mode
+    </button>
+  </div>
+</header>

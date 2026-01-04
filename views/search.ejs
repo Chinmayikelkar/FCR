@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head') %>
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <main>
+        <section class="search-filters">
+            <div class="container">
+                <h2 style="margin-bottom: 60px;">Find Your Ideal Accommodation</h2>
+                
+                <% if (typeof error !== 'undefined' && error) { %>
+                    <div class="error-message"><%= error %></div>
+                <% } %>
+
+                <form id="search-form" method="POST" action="/search#results">
+                    <div class="filter-group">
+                        <label for="keyword">Keyword Search</label>
+                        <input type="text" id="keyword" name="keyword" 
+                               value="<%= typeof filters.keyword !== 'undefined' ? filters.keyword : '' %>"
+                               placeholder="E.g., wifi, AC, near college, etc.">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="location">Location / Area</label>
+                        <select id="location" name="location">
+                            <option value="">Any Area</option>
+                            <% if (typeof areas !== 'undefined') { %>
+                                <% areas.forEach(area => { %>
+                                    <option value="<%= area.area %>" 
+                                        <%= (typeof filters.location !== 'undefined' && filters.location === area.area) ? 'selected' : '' %>>
+                                        <%= area.area %>
+                                    </option>
+                                <% }); %>
+                            <% } %>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Any</option>
+                            <option value="boys" <%= (typeof filters.gender !== 'undefined' && filters.gender === 'boys') ? 'selected' : '' %>>Boys Only</option>
+                            <option value="girls" <%= (typeof filters.gender !== 'undefined' && filters.gender === 'girls') ? 'selected' : '' %>>Girls Only</option>
+                            <option value="Both" <%= (typeof filters.gender !== 'undefined' && filters.gender === 'Both') ? 'selected' : '' %>>Both</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Cost Range (per month) - Optional</label>
+                        <div class="price-range-inputs">
+                            <input type="number" id="cost-min" name="cost_min" min="0" 
+                                   value="<%= typeof filters.costMin !== 'undefined' ? filters.costMin : '' %>" 
+                                   placeholder="Min Cost (₹)">
+                            <span>-</span>
+                            <input type="number" id="cost-max" name="cost_max" min="0" 
+                                   value="<%= typeof filters.costMax !== 'undefined' ? filters.costMax : '' %>" 
+                                   placeholder="Max Cost (₹)">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="occupancy">Max People per Room - Optional</label>
+                        <input type="number" id="occupancy" name="occupancy" min="1" 
+                               value="<%= typeof filters.occupancy !== 'undefined' ? filters.occupancy : '' %>" 
+                               placeholder="E.g., 1, 2, 3">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="deposit">Max Deposit Amount (₹) - Optional</label>
+                        <input type="number" id="deposit" name="deposit" min="0" 
+                               value="<%= typeof filters.deposit !== 'undefined' ? filters.deposit : '' %>" 
+                               placeholder="Enter maximum acceptable deposit">
+                    </div>
+
+                    <button type="submit" class="primary-button search-submit-btn">Search</button>
+                    <button type="button" id="clear-filters" class="secondary-button" style="margin-top: 15px;">Clear Filters</button>
+                    
+                    <div style="margin-top: 20px; font-size: 14px; color: #666;">
+                        <p><strong>Tip:</strong> Start with fewer filters to see more results. Many hostels don't have complete information for all fields.</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="search-results">
+            <div id="results" class="container">
+                <h2>
+                    <% if (typeof initialLoad !== 'undefined' && initialLoad) { %>
+                        Available Hostels/PGs (<%= results.length %> found)
+                    <% } else { %>
+                        Search Results (<%= results.length %> found)
+                    <% } %>
+                </h2>
+                <div id="results-container">
+                    <% if (typeof results !== 'undefined' && results && results.length > 0) { %>
+                        <% results.forEach(hostel => { %>
+                            <article class="result-item">
+                                <div class="result-header">
+                                    <h3><%= hostel.hostel_name || 'Unnamed Hostel' %></h3>
+                                    <span class="accommodation-type"><%= hostel.mode_of_accommodation || 'Hostel' %></span>
+                                </div>
+                                
+                                <div class="result-details">
+                                    <div class="detail-row">
+                                        <div class="detail-column">
+                                            <p><strong>📍 Location:</strong> <%= hostel.location || 'Not specified' %></p>
+                                            <% if (hostel.distance && hostel.distance !== '\\N') { %>
+                                                <p><strong>📏 Distance:</strong> <%= hostel.distance %></p>
+                                            <% } %>
+                                            <p><strong>👫 Gender:</strong> <%= hostel.gender || 'Not specified' %></p>
+                                        </div>
+                                        <div class="detail-column">
+                                            <p><strong>💰 Cost:</strong> 
+                                                <% if (hostel.cost && hostel.cost > 0) { %>
+                                                    ₹<%= hostel.cost %> / month
+                                                <% } else { %>
+                                                    Not specified
+                                                <% } %>
+                                            </p>
+                                            <p><strong>👥 Occupancy:</strong> 
+                                                <% if (hostel.occupancy && hostel.occupancy > 0) { %>
+                                                    <%= hostel.occupancy %> per room
+                                                <% } else { %>
+                                                    Not specified
+                                                <% } %>
+                                            </p>
+                                            <p><strong>🏦 Deposit:</strong> 
+                                                <% if (hostel.deposit && hostel.deposit > 0) { %>
+                                                    ₹<%= hostel.deposit %>
+                                                <% } else { %>
+                                                    Not specified
+                                                <% } %>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                    <% if (hostel.facilities_provided && hostel.facilities_provided !== '\\N') { %>
+                                        <p><strong>🏠 Facilities:</strong> <%= hostel.facilities_provided %></p>
+                                    <% } %>
+                                    
+                                    <% if (hostel.washroom_availability && hostel.washroom_availability !== '\\N') { %>
+                                        <p><strong>🚻 Washroom:</strong> <%= hostel.washroom_availability %></p>
+                                    <% } %>
+                                    
+                                    <% if (hostel.mess_available && hostel.mess_available !== '\\N') { %>
+                                        <p><strong>🍽️ Mess:</strong> <%= hostel.mess_available %></p>
+                                    <% } %>
+                                    
+                                    <% if (hostel.best_mode_of_transport && hostel.best_mode_of_transport !== '\\N') { %>
+                                        <p><strong>🚗 Transport:</strong> <%= hostel.best_mode_of_transport %></p>
+                                    <% } %>
+                                    
+                                    <% if (hostel.contact_details && hostel.contact_details !== '\\N' && hostel.contact_details.trim() !== '') { %>
+                                        <p><strong>📞 Contact:</strong> <%= hostel.contact_details %></p>
+                                    <% } %>
+                                </div>
+                                
+                                <div class="result-actions">
+                                    <!-- <a href="#" class="details-link">View Details</a> -->
+                                    <% if (hostel.contact_details && hostel.contact_details !== '\\N' && !hostel.contact_details.includes('http') && hostel.contact_details.trim() !== '') { %>
+                                        <a href="tel:<%= hostel.contact_details %>" class="contact-link">Call Now</a>
+                                    <% } %>
+                                </div>
+                            </article>
+                        <% }); %>
+                    <% } else if (typeof results !== 'undefined' && results) { %>
+                        <div class="no-results">
+                            <h3>🚫 No accommodations found</h3>
+                            <p>Try these suggestions:</p>
+                            <ul style="text-align: left; display: inline-block; margin: 15px 0;">
+                                <li>Use fewer filters</li>
+                                <li>Remove cost/deposit/occupancy filters</li>
+                                <li>Try different keywords</li>
+                                <li>Browse <a href="/search">all hostels</a></li>
+                            </ul>
+                        </div>
+                    <% } else { %>
+                        <div class="loading-results">
+                            <p>Loading available accommodations...</p>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/js/search.js"></script>
+</body>
+</html>

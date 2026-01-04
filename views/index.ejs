@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('partials/head') %>
+  </head>
+  <body>
+    <%- include('partials/header') %>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-content">
+          <h1>Find Your Perfect Stay Near College</h1>
+          <p style="font-size: 23px">
+            Discover the best hostels and PGs around campus, tailored to your
+            needs.
+          </p>
+          <a href="/search" class="primary-button">Start Searching Now</a>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="container">
+          <h2>Why Choose Us?</h2>
+          <div class="features-grid">
+            <div class="feature">
+              <i class="fas fa-map-marked-alt"></i>
+              <h3>Comprehensive Listings</h3>
+              <p>Access a wide database of verified hostels and PGs.</p>
+            </div>
+            <div class="feature">
+              <i class="fas fa-filter"></i>
+              <h3>Easy Filtering</h3>
+              <p>Narrow down your options with precise search filters.</p>
+            </div>
+            <div class="feature">
+              <i class="fas fa-check-circle"></i>
+              <h3>Verified Information</h3>
+              <p>Reliable details including cost, amenities, and location.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/js/home.js"></script>
+  </body>
+</html>

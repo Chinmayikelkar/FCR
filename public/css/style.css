@@ -1,0 +1,1264 @@
+/* Reset and Basic Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* A crisp, professional font */
+  line-height: 1.6;
+  color: #333; /* Dark grey text */
+  background-color: #f8f8f8; /* Light grey background */
+  display: flex; /* Sticky footer setup */
+  flex-direction: column; /* Sticky footer setup */
+  min-height: 100vh; /* Sticky footer setup */
+}
+
+main {
+  flex-grow: 1; /* Sticky footer setup - pushes footer down */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #222; /* Even darker grey for headings */
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+h2 {
+  font-size: 2rem;
+}
+h3 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin-bottom: 15px;
+  color: #555; /* Slightly lighter grey for paragraphs */
+}
+
+a {
+  font-size: 18px;
+  text-decoration: none;
+  color: #007bff; /* A primary blue color for links */
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #0056b3; /* Darker blue on hover */
+}
+
+/* Header */
+header {
+  background-color: #fff; /* White header background */
+  border-bottom: 1px solid #eee; /* Light border */
+  padding: 15px 0;
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold; /* Make logo stand out */
+  color: #222;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+}
+
+nav ul li {
+  margin-left: 20px;
+}
+
+nav ul li a {
+  color: #555;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition */
+}
+
+nav ul li a.active,
+nav ul li a:hover {
+  background-color: #007bff;
+  color: #fff;
+}
+
+/* Hero Section (Homepage) */
+.hero {
+  background-color: #e9ecef; /* Very light grey for hero section */
+  padding: 80px 0;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  color: #444;
+  max-width: 700px; /* Limit paragraph width */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.primary-button {
+  display: inline-block;
+  padding: 12px 25px;
+  background-color: #007bff;
+  color: #fff !important; /* Ensure text is white */
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-align: center; /* Ensure text is centered */
+  text-decoration: none; /* Remove underline if it's an <a> tag */
+}
+
+.primary-button:hover {
+  background-color: #0056b3;
+  color: #fff !important; /* Ensure text stays white on hover */
+}
+
+/* Features Section (Homepage) */
+.features {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.features h2 {
+  margin-bottom: 40px; /* More space below heading */
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(280px, 1fr)
+  ); /* Adjusted minmax */
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.feature {
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07); /* Slightly more pronounced shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature p {
+  font-size: 19px;
+}
+
+.feature:hover {
+  transform: translateY(-5px); /* Lift effect on hover */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.feature i {
+  font-size: 2.5rem;
+  color: #007bff;
+  margin-bottom: 20px;
+  display: block; /* Ensure icon takes block space */
+  /* You'll need to include Font Awesome or a similar icon library */
+}
+
+.feature h3 {
+  margin-bottom: 10px;
+  font-size: 1.3rem; /* Slightly larger feature heading */
+}
+
+/* Search Filters (Search Page) */
+.search-filters {
+  background-color: #f0f0f0; /* Slightly darker background for search filters */
+  padding: 50px 0;
+  border-bottom: 1px solid #ddd; /* Separator */
+}
+
+.search-filters h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#search-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 700px; /* Slightly wider form */
+  margin: 0 auto;
+  background-color: #fff; /* White background for form area */
+  padding: 30px; /* Padding inside the form */
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.filter-group {
+  margin-bottom: 25px; /* More space between filter groups */
+}
+
+.filter-group:last-of-type {
+  margin-bottom: 15px; /* Less space before the button */
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  font-size: 20px;
+  color: #333;
+}
+
+.filter-group input[type="text"],
+.filter-group input[type="number"],
+.filter-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  background-color: #fff; /* Ensure white background */
+  margin-bottom: 18px;
+}
+
+/* Style select dropdown arrow */
+.filter-group select {
+  appearance: none; /* Remove default arrow */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007bff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 10px 10px;
+  padding-right: 30px; /* Make space for arrow */
+}
+
+/* Focus styles for inputs/selects */
+.filter-group input:focus,
+.filter-group select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.price-range-inputs {
+  display: flex;
+  gap: 15px; /* Slightly more gap */
+  align-items: center;
+}
+
+.price-range-inputs input[type="number"] {
+  flex: 1; /* Let inputs share space equally */
+  /* width: calc(50% - 5px); - Replaced by flex: 1 */
+}
+
+.price-range-inputs span {
+  color: #555;
+  font-weight: bold;
+}
+
+/* Submit button specific style (if needed, otherwise .primary-button covers it) */
+.search-submit-btn {
+  margin-top: 15px; /* Add space above the button */
+  width: 100%; /* Make button full width of form container */
+  padding: 15px; /* Larger padding for button */
+  font-size: 1.2rem; /* Larger font size */
+}
+
+/* Search Results (Search Page) */
+.search-results {
+  padding: 60px 0;
+  background-color: #f8f8f8; /* Match body background */
+}
+
+.search-results h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#results-container {
+  max-width: 900px; /* Limit width of results list */
+  margin: 0 auto;
+}
+
+.results-placeholder {
+  text-align: center;
+  color: #777;
+  font-style: italic;
+  padding: 40px 0;
+}
+
+/* Basic Styling for Result Items (add when generating results) */
+.result-item {
+  background-color: #fff;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  border: 1px solid #eee;
+  transition: box-shadow 0.3s ease;
+}
+
+.result-item:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.result-item h3 {
+  margin-bottom: 10px;
+  color: #007bff; /* Highlight result title */
+}
+
+.result-item p {
+  margin-bottom: 8px; /* Smaller margin for details */
+  color: #444;
+}
+
+.result-item p strong {
+  color: #222;
+  min-width: 100px; /* Align keys */
+  display: inline-block;
+}
+
+.result-item .details-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 15px;
+  background-color: #6c757d; /* Secondary button color */
+  color: #fff;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+}
+
+.result-item .details-link:hover {
+  background-color: #5a6268;
+  color: #fff;
+}
+
+/* Footer */
+footer {
+  background-color: #333;
+  color: #fff;
+  /* padding: 25px 0; Slightly more padding */
+  text-align: center;
+  margin-top: auto; /* Sticky footer setup - pushes footer to bottom */
+  flex-shrink: 0; /* Prevent footer from shrinking */
+}
+
+footer p {
+  color: #eee;
+  margin-bottom: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  #search-form {
+    max-width: 600px; /* Adjust form width for tablets */
+  }
+  .features-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(250px, 1fr)
+    ); /* Adjust feature grid */
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+  header .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .logo {
+    margin-bottom: 10px; /* Space below logo on mobile */
+  }
+  nav ul {
+    flex-direction: column; /* Stack nav items */
+    align-items: center; /* Center nav items */
+    margin-top: 10px;
+    padding-left: 0; /* Remove default padding */
+  }
+  nav ul li {
+    margin-left: 0;
+    margin-top: 10px;
+    width: 100%; /* Make nav links full width */
+  }
+  nav ul li a {
+    display: block; /* Make links block level for full width tap area */
+    padding: 10px; /* Adjust padding */
+  }
+
+  .hero {
+    padding: 60px 15px; /* Add horizontal padding */
+  }
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+  .hero-content p {
+    font-size: 1.1rem;
+  }
+  .features {
+    padding: 40px 15px;
+  }
+  .features-grid {
+    grid-template-columns: 1fr; /* Stack features on smaller screens */
+  }
+  .search-filters {
+    padding: 40px 15px; /* Add horizontal padding */
+  }
+  #search-form {
+    padding: 20px; /* Less padding on mobile */
+    max-width: 100%; /* Allow form to take full width */
+  }
+  .price-range-inputs {
+    flex-direction: column; /* Stack price inputs */
+    gap: 10px;
+    align-items: stretch; /* Make inputs full width */
+  }
+  .price-range-inputs span {
+    display: none; /* Hide the hyphen */
+  }
+  .search-results {
+    padding: 40px 15px;
+  }
+  .result-item {
+    padding: 20px;
+  }
+}
+
+/* General Content Section Styling (Can be used for About, Contact, etc.) */
+.content-section {
+  padding: 60px 0;
+  background-color: #fff; /* White background for content pages */
+}
+
+/* Specific adjustments for contact form if needed */
+.contact-section .container {
+  max-width: 800px; /* Limit width for contact form */
+}
+
+.contact-section h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.contact-section p {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #555;
+}
+
+#contact-form {
+  background-color: #f9f9f9; /* Light background for form area */
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eee;
+}
+
+/* Use form-group for consistency */
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  font-size: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #333;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"], /* If you use tel type */
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: inherit; /* Ensure consistent font */
+  margin-bottom: 18px;
+}
+
+.form-group textarea {
+  resize: vertical; /* Allow vertical resize */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Radio button styling */
+.radio-group label {
+  display: inline-block; /* Display side-by-side */
+  margin-right: 20px;
+  font-weight: normal; /* Normal weight for radio labels */
+  cursor: pointer;
+}
+.radio-group input[type="radio"] {
+  margin-right: 5px;
+  vertical-align: middle; /* Align radio button with text */
+}
+
+/* Optional divider */
+.form-divider {
+  border: 0;
+  height: 1px;
+  background-color: #ddd;
+  margin: 30px 0;
+}
+
+/* Message Area Styling */
+.form-message {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-align: center;
+  display: none; /* Hidden by default */
+}
+.form-message.success {
+  background-color: #d4edda; /* Light green */
+  color: #155724; /* Dark green */
+  border: 1px solid #c3e6cb;
+  display: block;
+}
+.form-message.error {
+  background-color: #f8d7da; /* Light red */
+  color: #721c24; /* Dark red */
+  border: 1px solid #f5c6cb;
+  display: block;
+}
+
+/* Make button full width */
+#contact-form button[type="submit"] {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.1rem;
+}
+
+/* Responsive for Radio Group */
+@media (max-width: 480px) {
+  .radio-group label {
+    display: block; /* Stack radios on small screens */
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+}
+
+/* ========== Dark Mode Styles ========== */
+body.dark-mode {
+  background-color: #030303;
+  color: #f1f1f1;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+  color: #f1f1f1;
+}
+
+body.dark-mode p {
+  color: #ccc;
+}
+
+body.dark-mode a {
+  color: #2979c9;
+}
+
+body.dark-mode a:hover {
+  color: #0e3c79;
+}
+
+/* Header */
+body.dark-mode header {
+  background-color: #030303;
+  border-bottom: 1px solid #202020;
+}
+
+body.dark-mode .logo {
+  color: #f1f1f1;
+}
+
+body.dark-mode nav ul li a {
+  color: #ddd;
+}
+
+body.dark-mode nav ul li a.active,
+body.dark-mode nav ul li a:hover {
+  background-color: #3399ff;
+  color: #fff;
+}
+
+/* Hero Section */
+body.dark-mode .hero {
+  background-color: #0d0d0d;
+}
+
+body.dark-mode .hero-content p {
+  color: #bbb;
+}
+
+/* Primary Button */
+body.dark-mode .primary-button {
+  background-color: #2979c9;
+  color: #fff !important;
+}
+
+body.dark-mode .primary-button:hover {
+  background-color: #0e3c79;
+  color: #fff !important;
+}
+
+/* Features Section */
+body.dark-mode .feature {
+  background-color: #181818;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+body.dark-mode .feature:hover {
+  box-shadow: 0 5px 15px #1a73e8;
+}
+
+body.dark-mode .feature h3 {
+  color: #fff;
+}
+
+body.dark-mode .feature p {
+  color: #ccc;
+}
+
+body.dark-mode footer {
+  background-color: #181818;
+  border-bottom: 1px solid #202020;
+}
+
+/* =============================
+   Dark Mode for Search Page
+   ============================= */
+body.dark-mode .search-filters {
+  background-color: #0d0d0d;
+  border-bottom: 1px solid #202020;
+}
+
+body.dark-mode .search-filters h2 {
+  color: #f1f1f1;
+}
+
+body.dark-mode #search-form {
+  background-color: #000;
+  box-shadow: 0 1px 3px 1.5px #4e5258;
+}
+
+body.dark-mode .filter-group label {
+  color: #ddd;
+}
+
+body.dark-mode .filter-group input[type="text"],
+body.dark-mode .filter-group input[type="number"],
+body.dark-mode .filter-group select {
+  background-color: #020202;
+  color: #f1f1f1;
+  border: 1px solid #66b0ff;
+}
+
+/* Dropdown Arrow Color */
+body.dark-mode .filter-group select {
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22/%3E%3C/svg%3E");
+}
+
+body.dark-mode .price-range-inputs span {
+  color: #ccc;
+}
+
+/* Search Results */
+body.dark-mode .search-results {
+  background-color: #030303;
+}
+
+body.dark-mode .search-results h2 {
+  color: #f1f1f1;
+}
+
+body.dark-mode .results-placeholder {
+  color: #aaa;
+}
+
+body.dark-mode .result-item {
+  background-color: #181818;
+  border: 1px solid #333;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .result-item h3 {
+  color: #66b0ff;
+}
+
+body.dark-mode .result-item p {
+  color: #ccc;
+}
+
+body.dark-mode .result-item p strong {
+  color: #eee;
+}
+
+body.dark-mode .result-item .details-link {
+  background-color: #5a6268;
+  color: #fff;
+}
+
+body.dark-mode .result-item .details-link:hover {
+  background-color: #4e555b;
+  color: #fff;
+}
+
+/* ========== Dark Mode Styles for Contact / Content Pages ========== */
+body.dark-mode .content-section {
+  background-color: #000;
+}
+
+body.dark-mode .contact-section h1 {
+  color: #f1f1f1;
+}
+
+body.dark-mode .contact-section p {
+  color: #ccc;
+}
+
+body.dark-mode #contact-form {
+  background-color: #030303;
+  border: 1px solid #0a0a0a;
+  box-shadow: 0 1px 3px 1.5px #4e5258;
+}
+
+body.dark-mode .form-group label {
+  color: #ddd;
+}
+
+body.dark-mode .form-group input[type="text"],
+body.dark-mode .form-group input[type="email"],
+body.dark-mode .form-group input[type="tel"],
+body.dark-mode .form-group textarea {
+  background-color: #020202;
+  color: #f1f1f1;
+  border: 1px solid #3399ff;
+}
+
+body.dark-mode .form-group input:focus,
+body.dark-mode .form-group textarea:focus {
+  border-color: #3399ff;
+  box-shadow: 0 0 0 2px rgba(51, 153, 255, 0.3);
+}
+
+/* Radio group */
+body.dark-mode .radio-group label {
+  color: #ccc;
+}
+body.dark-mode .radio-group input[type="radio"] {
+  accent-color: #3399ff; /* Optional modern color override for radio buttons */
+}
+
+/* Divider line */
+body.dark-mode .form-divider {
+  background-color: #444;
+}
+
+/* Success & Error messages */
+body.dark-mode .form-message.success {
+  background-color: #21442f;
+  color: #b6f7c4;
+  border: 1px solid #317e52;
+}
+
+body.dark-mode .form-message.error {
+  background-color: #4d1f26;
+  color: #ffb1b8;
+  border: 1px solid #c0392b;
+}
+
+/* Submit Button */
+body.dark-mode #contact-form button[type="submit"] {
+  background-color: #2979c9;
+  color: #fff;
+}
+
+body.dark-mode #contact-form button[type="submit"]:hover {
+  background-color: #0e3c79;
+  color: #fff;
+}
+
+.result-item {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.result-item h3 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+.details-link {
+  display: inline-block;
+  background: #3498db;
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.details-link:hover {
+  background: #2980b9;
+}
+
+.error-message {
+  background: #e74c3c;
+  color: white;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+/* Dark mode styles for results */
+.dark-mode .result-item {
+  background: #34495e;
+  border-color: #2c3e50;
+  color: #ecf0f1;
+}
+
+.dark-mode .result-item h3 {
+  color: #ecf0f1;
+}
+
+/* Contact Page Styles */
+.contact-section .form-group {
+  margin-bottom: 25px;
+}
+
+.contact-section label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.contact-section input[type="text"],
+.contact-section input[type="email"],
+.contact-section input[type="number"],
+.contact-section select,
+.contact-section textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.contact-section input:focus,
+.contact-section select:focus,
+.contact-section textarea:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.contact-section .radio-group {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.contact-section .radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+.contact-section .radio-group input[type="radio"] {
+  margin: 0;
+}
+
+.form-divider {
+  border: none;
+  border-top: 2px solid #ecf0f1;
+  margin: 30px 0;
+}
+
+.success-message {
+  background: #d4edda;
+  color: #155724;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  border: 1px solid #c3e6cb;
+}
+
+.form-message {
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  display: none;
+}
+
+.form-message.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  display: block;
+}
+
+.form-message.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  display: block;
+}
+
+/* About Page Styles */
+.content-section {
+  padding: 60px 0;
+}
+
+.content-section h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+}
+
+.content-section ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.content-section ul li {
+  padding: 10px 0;
+  padding-left: 30px;
+  position: relative;
+  font-size: 18px;
+}
+
+.content-section ul li:before {
+  content: "✓";
+  color: #27ae60;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* Dark Mode Styles for Contact and About */
+.dark-mode .contact-section label {
+  color: #ecf0f1;
+}
+
+.dark-mode .contact-section input[type="text"],
+.dark-mode .contact-section input[type="email"],
+.dark-mode .contact-section input[type="number"],
+.dark-mode .contact-section select,
+.dark-mode .contact-section textarea {
+  background: #34495e;
+  border-color: #2c3e50;
+  color: #ecf0f1;
+}
+
+.dark-mode .contact-section input:focus,
+.dark-mode .contact-section select:focus,
+.dark-mode .contact-section textarea:focus {
+  border-color: #3498db;
+}
+
+.dark-mode .contact-info {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+.dark-mode .content-section h2 {
+  color: #ecf0f1;
+  border-bottom-color: #3498db;
+}
+
+.dark-mode .content-section div[style*="background: #f8f9fa"] {
+  background: #2c3e50 !important;
+  color: #ecf0f1;
+}
+
+/* Enhanced Search Results Styles */
+.results-count {
+  background: #e8f4fd;
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  border-left: 4px solid #3498db;
+}
+
+.result-item {
+  background: #ffffff;
+  border: 1px solid #e1e8ed;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.result-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #f8f9fa;
+  padding-bottom: 15px;
+}
+
+.result-header h3 {
+  color: #2c3e50;
+  margin: 0;
+  font-size: 1.4em;
+}
+
+.accommodation-type {
+  background: #3498db;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: bold;
+}
+
+.result-details {
+  margin-bottom: 20px;
+}
+
+.detail-row {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 15px;
+}
+
+.detail-column {
+  flex: 1;
+}
+
+.detail-column p {
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.result-actions {
+  display: flex;
+  gap: 15px;
+  border-top: 1px solid #ecf0f1;
+  padding-top: 15px;
+}
+
+.details-link,
+.contact-link {
+  display: inline-block;
+  padding: 8px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.details-link {
+  background: #3498db;
+  color: white;
+}
+
+.details-link:hover {
+  background: #2980b9;
+  transform: translateY(-1px);
+}
+
+.contact-link {
+  background: #27ae60;
+  color: white;
+}
+
+.contact-link:hover {
+  background: #219a52;
+  transform: translateY(-1px);
+}
+
+.no-results,
+.loading-results {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 2px dashed #dee2e6;
+}
+
+.no-results h3 {
+  color: #6c757d;
+  margin-bottom: 15px;
+}
+
+.no-results p {
+  color: #6c757d;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.secondary-button {
+  background: #95a5a6;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+
+.secondary-button:hover {
+  background: #7f8c8d;
+}
+
+/* Dark Mode Styles for Enhanced Results */
+.dark-mode .results-count {
+  background: #2c3e50;
+  color: #ecf0f1;
+  border-left-color: #3498db;
+}
+
+.dark-mode .result-item {
+  background: #34495e;
+  border-color: #2c3e50;
+  color: #ecf0f1;
+}
+
+.dark-mode .result-header {
+  border-bottom-color: #2c3e50;
+}
+
+.dark-mode .result-header h3 {
+  color: #ecf0f1;
+}
+
+.dark-mode .no-results,
+.dark-mode .loading-results {
+  background: #2c3e50;
+  border-color: #34495e;
+  color: #ecf0f1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .detail-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .result-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .result-actions {
+    flex-direction: column;
+  }
+
+  .details-link,
+  .contact-link {
+    text-align: center;
+  }
+}
+
+/* Form buttons layout */
+.form-buttons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.form-buttons .primary-button,
+.form-buttons .secondary-button {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* Responsive buttons */
+@media (max-width: 768px) {
+  .form-buttons {
+    flex-direction: column;
+  }
+
+  .form-buttons .primary-button,
+  .form-buttons .secondary-button {
+    width: 100%;
+  }
+}
+
+/* Secondary button styles */
+.secondary-button {
+  background: #5b6363;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.secondary-button:hover {
+  background: #7f8c8d;
+  transform: translateY(-1px);
+}
+
+/* Dark mode for buttons */
+.dark-mode .secondary-button {
+  background: #5d6d7e;
+}
+
+.dark-mode .secondary-button:hover {
+  background: #4a5a6a;
+}

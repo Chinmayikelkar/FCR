@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('partials/head') %>
+  </head>
+  <body>
+    <%- include('partials/header') %>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1>Contact Us</h1>
+          <p style="font-size: 23px">
+            Have questions, feedback or want to suggest a new hostel/PG?<br />
+            We'd love to hear from you!
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section contact-section">
+        <div class="container">
+          <% if (typeof message !== 'undefined' && message) { %>
+          <div
+            class="success-message"
+            style="
+              background: #d4edda;
+              color: #155724;
+              padding: 15px;
+              border-radius: 5px;
+              margin-bottom: 20px;
+              border: 1px solid #c3e6cb;
+            "
+          >
+            <%= message %>
+          </div>
+          <% } %>
+
+          <form id="contact-form" method="POST" action="/contact">
+            <div id="form-message-area" class="form-message"></div>
+
+            <center>
+              <div class="form-group">
+                <label style="font-size: 23px">Reason for Contacting:</label>
+                <div class="radio-group">
+                  <label for="type-general">
+                    <input
+                      type="radio"
+                      id="type-general"
+                      name="contact_type"
+                      value="general"
+                      checked
+                    />
+                    General Inquiry / Feedback
+                  </label>
+                  <label for="type-new-hostel">
+                    <input
+                      type="radio"
+                      id="type-new-hostel"
+                      name="contact_type"
+                      value="new_hostel"
+                    />
+                    Submit a New Hostel/PG
+                  </label>
+                </div>
+              </div>
+            </center>
+
+            <!-- Fields for General Inquiry -->
+            <div id="general-inquiry-fields">
+              <div class="form-group">
+                <label for="general-name">Your Name</label>
+                <input
+                  type="text"
+                  id="general-name"
+                  name="general_name"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="general-email">Your Email</label>
+                <input
+                  type="email"
+                  id="general-email"
+                  name="general_email"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="general-subject">Subject</label>
+                <input
+                  type="text"
+                  id="general-subject"
+                  name="general_subject"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="general-message">Message</label>
+                <textarea
+                  id="general-message"
+                  name="general_message"
+                  rows="5"
+                  required
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Fields for New Hostel/PG Submission -->
+            <div id="new-hostel-fields" style="display: none">
+              <div class="form-group">
+                <label for="submitter-name">Your Name (Optional)</label>
+                <input type="text" id="submitter-name" name="submitter_name" />
+              </div>
+              <div class="form-group">
+                <label for="submitter-email"
+                  >Your Email (Optional, for follow-up)</label
+                >
+                <input
+                  type="email"
+                  id="submitter-email"
+                  name="submitter_email"
+                />
+              </div>
+
+              <hr class="form-divider" />
+
+              <div class="form-group">
+                <label for="hostel-name">Hostel/PG Name *</label>
+                <input
+                  type="text"
+                  id="hostel-name"
+                  name="hostel_name"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="hostel-area">Area / Location Description *</label>
+                <input
+                  type="text"
+                  id="hostel-area"
+                  name="hostel_area"
+                  placeholder="E.g., Near Main Gate, Opposite Market Complex"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="hostel-contact"
+                  >Contact Details (Phone or Email) *</label
+                >
+                <input
+                  type="text"
+                  id="hostel-contact"
+                  name="hostel_contact"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="hostel-type">Accommodation Type</label>
+                <select id="hostel-type" name="hostel_type">
+                  <option value="">Select Type</option>
+                  <option value="hostel">Hostel</option>
+                  <option value="pg">Paying Guest (PG)</option>
+                  <option value="apartment">Apartment</option>
+                  <option value="rental">Rental Room</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="hostel-gender">Preferred Gender</label>
+                <select id="hostel-gender" name="hostel_gender">
+                  <option value="">Select</option>
+                  <option value="boys">Boys Only</option>
+                  <option value="girls">Girls Only</option>
+                  <option value="both">Both</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="hostel-rent">Approximate Rent (per month)</label>
+                <input
+                  type="number"
+                  id="hostel-rent"
+                  name="hostel_rent"
+                  min="0"
+                  placeholder="₹"
+                />
+              </div>
+              <div class="form-group">
+                <label for="hostel-notes">Additional Notes (Optional)</label>
+                <textarea
+                  id="hostel-notes"
+                  name="hostel_notes"
+                  rows="3"
+                  placeholder="Any other details like facilities, number of rooms, special features, etc."
+                ></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="primary-button">Send Message</button>
+          </form>
+
+          <div
+            class="contact-info"
+            style="
+              margin-top: 50px;
+              padding: 30px;
+              background: #f8f9fa;
+              border-radius: 10px;
+            "
+          >
+            <h3>Other Ways to Reach Us</h3>
+            <div
+              style="
+                display: flex;
+                justify-content: space-around;
+                flex-wrap: wrap;
+                margin-top: 20px;
+              "
+            >
+              <div style="text-align: center; margin: 10px">
+                <i
+                  class="fas fa-envelope"
+                  style="font-size: 24px; color: #3498db"
+                ></i>
+                <p><strong>Email</strong><br />contact@fcfyr.com</p>
+              </div>
+              <div style="text-align: center; margin: 10px">
+                <i
+                  class="fas fa-phone"
+                  style="font-size: 24px; color: #27ae60"
+                ></i>
+                <p><strong>Phone</strong><br />+91 98765 43210</p>
+              </div>
+              <div style="text-align: center; margin: 10px">
+                <i
+                  class="fas fa-map-marker-alt"
+                  style="font-size: 24px; color: #e74c3c"
+                ></i>
+                <p><strong>Address</strong><br />Fergusson College, Pune</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/js/contact.js"></script>
+  </body>
+</html>
